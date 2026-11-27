@@ -1,0 +1,24 @@
+/*
+ * PONTOS DE INTERESSE (POIs) DO CAMPUS
+ * ------------------------------------
+ * Cada ponto tem: id, nome exibido acima do pino, latitude e longitude.
+ *
+ * IMPORTANTE: as coordenadas abaixo são APROXIMADAS (só para teste).
+ * Para gravar as coordenadas reais:
+ *   1. Abra o app no celular, em frente a cada prédio;
+ *   2. Toque em "Calibrar" -> escolha o prédio -> "Usar minha posição";
+ *   3. Toque em "Copiar JSON" e cole o resultado aqui, substituindo a lista.
+ *
+ * Regra da atividade: os pontos devem estar a pelo menos 50 m entre si
+ * (o app avisa na tela de calibração se dois pontos estiverem mais perto).
+ */
+window.PONTOS_PADRAO = [
+  { id: "predio1",    nome: "Prédio 1",   lat: -23.200629, lon: -46.900391 },
+  { id: "predio2",    nome: "Prédio 2",   lat: -23.200000, lon: -46.898827 },
+  { id: "predio3",    nome: "Prédio 3",   lat: -23.199641, lon: -46.899805 },
+  { id: "predio4",    nome: "Prédio 4",   lat: -23.199192, lon: -46.900586 },
+  { id: "anfiteatro", nome: "Anfiteatro", lat: -23.200359, lon: -46.901173 }
+];
+
+// Distância mínima (metros) exigida pela atividade
+window.DISTANCIA_MINIMA = 50;

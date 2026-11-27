@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>RA Campus – Localizador de Prédios</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Bibliotecas: A-Frame (3D na web) + AR.js (Realidade Aumentada por localização) -->
+  <!-- (cópias locais em /lib: A-Frame 1.3.0 e AR.js 3.4.5 – o app não depende de CDN) -->
+  <script src="lib/aframe.min.js"></script>
+  <script src="lib/ar-threex-location-only.js"></script>
+  <script src="lib/aframe-ar.js"></script>
+
+  <!-- Configuração dos pontos e lógica do app -->
+  <script src="js/pontos.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body>
+
+  <!-- TELA INICIAL -->
+  <div id="tela-inicio" class="tela">
+    <div class="cartao">
+      <img src="assets/pin.svg" alt="" class="logo">
+      <h1>RA Campus</h1>
+      <p>Aponte a câmera do celular para o campus e veja o marcador e o nome de cada prédio e do anfiteatro.</p>
+      <button id="btn-iniciar" class="btn primario">Iniciar Realidade Aumentada</button>
+      <p class="dica">Permita o acesso à <b>câmera</b>, à <b>localização</b> e aos <b>sensores de movimento</b>.<br>Use ao ar livre para melhor precisão do GPS.</p>
+    </div>
+  </div>
+
+  <!-- HUD (informações sobre a câmera) -->
+  <div id="hud" class="oculto">
+    <div id="status-gps" class="barra-topo">Aguardando GPS…</div>
+    <div id="lista-pontos" class="lista"></div>
+    <div class="barra-base">
+      <button id="btn-calibrar" class="btn">Calibrar</button>
+    </div>
+  </div>
+
+  <!-- PAINEL DE CALIBRAÇÃO -->
+  <div id="painel-calibrar" class="tela oculto">
+    <div class="cartao largo">
+      <h2>Calibrar pontos</h2>
+      <p class="dica">Fique em frente ao prédio, espere a precisão do GPS melhorar e toque em <b>Usar minha posição</b>.</p>
+      <label>Ponto
+        <select id="cal-ponto"></select>
+      </label>
+      <div class="linha">
+        <label>Latitude <input id="cal-lat" type="number" step="0.000001"></label>
+        <label>Longitude <input id="cal-lon" type="number" step="0.000001"></label>
+      </div>
+      <button id="cal-usar" class="btn">Usar minha posição</button>
+      <button id="cal-salvar" class="btn primario">Salvar ponto</button>
+      <div id="cal-avisos" class="avisos"></div>
+      <div class="linha">
+        <button id="cal-copiar" class="btn">Copiar JSON</button>
+        <button id="cal-restaurar" class="btn perigo">Restaurar padrão</button>
+      </div>
+      <button id="cal-fechar" class="btn">Fechar e recarregar</button>
+    </div>
+  </div>
+
+  <!-- CENA DE REALIDADE AUMENTADA -->
+  <a-scene id="cena"
+           vr-mode-ui="enabled: false"
+           arjs="sourceType: webcam; videoTexture: true; debugUIEnabled: false"
+           renderer="antialias: true; alpha: true"
+           loading-screen="enabled: false">
+    <a-assets>
+      <a-asset-item id="modelo-pin" src="assets/map_pin.glb"></a-asset-item>
+    </a-assets>
+    <!-- Câmera com GPS (markerless / location-based) -->
+    <a-camera id="camera" gps-new-camera="gpsMinDistance: 3" far="20000"></a-camera>
+    <a-entity light="type: ambient; intensity: 0.9"></a-entity>
+    <a-entity light="type: directional; intensity: 0.8" position="1 2 1"></a-entity>
+  </a-scene>
+
+</body>
+</html>
