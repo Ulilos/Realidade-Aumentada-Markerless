@@ -13,7 +13,10 @@
  * (o app avisa na tela de calibração se dois pontos estiverem mais perto).
  */
 window.PONTOS_PADRAO = [
-  { id: "predio1",    nome: "Prédio 1",   lat: -23.200629, lon: -46.900391 },
+  { id: "id": "predio1",
+    "nome": "Prédio 1",
+    "lat": -23.214292,
+    "lon": -46.891622 },
   { id: "predio2",    nome: "Prédio 2",   lat: -23.200000, lon: -46.898827 },
   { id: "predio3",    nome: "Prédio 3",   lat: -23.199641, lon: -46.899805 },
   { id: "predio4",    nome: "Prédio 4",   lat: -23.199192, lon: -46.900586 },
