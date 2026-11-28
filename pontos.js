@@ -17,10 +17,22 @@ window.PONTOS_PADRAO = [
     "nome": "Prédio 1",
     "lat": -23.214292,
     "lon": -46.891622 },
-  { id: "predio2",    nome: "Prédio 2",   lat: -23.200000, lon: -46.898827 },
-  { id: "predio3",    nome: "Prédio 3",   lat: -23.199641, lon: -46.899805 },
-  { id: "predio4",    nome: "Prédio 4",   lat: -23.199192, lon: -46.900586 },
-  { id: "anfiteatro", nome: "Anfiteatro", lat: -23.200359, lon: -46.901173 }
+  { "id": "predio2",
+    "nome": "Prédio 2",
+    "lat": -23.2,
+    "lon": -46.898827 },
+  { "id": "predio3",
+    "nome": "Prédio 3",
+    "lat": -23.213963,
+    "lon": -46.892858 },
+  {  "id": "predio4",
+    "nome": "Prédio 4",
+    "lat": -23.214308,
+    "lon": -46.893279 },
+  { "id": "anfiteatro",
+    "nome": "Anfiteatro",
+    "lat": -23.215239,
+    "lon": -46.890922 }
 ];
 
 // Distância mínima (metros) exigida pela atividade
